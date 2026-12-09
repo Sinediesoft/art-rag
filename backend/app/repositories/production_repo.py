@@ -285,6 +285,7 @@ class ProductionRepo:
             "kpis": json.dumps(run.get("kpis") or {}, ensure_ascii=False),
             "analysis": json.dumps(run.get("analysis") or [], ensure_ascii=False),
             "work_orders": json.dumps(run.get("work_orders") or [], ensure_ascii=False),
+            "score_check": None if run.get("score_check") is None else int(run["score_check"]),
         }
         with self._write() as conn:
             if expected_revision is not None:
